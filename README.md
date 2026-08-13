@@ -91,16 +91,18 @@ go build -o yatostream.exe -trimpath -ldflags="-s -w"
 ### Run it
 
 ```bash
-./yatostream --datadir /path/to/a/data/folder
+./yatostream --datadir <absolute-path-to-a-folder-you-own>
 ```
 
 Windows:
 
 ```powershell
-.\yatostream.exe --datadir C:\path\to\a\data\folder
+.\yatostream.exe --datadir <absolute-path-to-a-folder-you-own>
 ```
 
 `--datadir` is where YatoStream keeps its database, cache, and settings. It must be an absolute path, and any writable folder works; it gets created automatically if it does not exist yet. Leave the flag out and it falls back to a default location under your user profile.
+
+Do not run YatoStream with `sudo` and do not point `--datadir` at a path you need root to write to. YatoStream launches your media player (mpv, etc.) as its own user, so if the server runs as root, the player runs as root too, and it will not have access to your desktop session, audio server (PipeWire/PulseAudio), or Bluetooth devices, so audio and playback will silently misbehave. Always run it as your normal user with a datadir you already own.
 
 The default address is `http://127.0.0.1:43211`, printed on startup, open it in a browser. Change it with `--host` and `--port`, or the `SEANIME_SERVER_HOST` and `SEANIME_SERVER_PORT` environment variables. After the first run it can also be changed in `config.toml` inside the data folder.
 
